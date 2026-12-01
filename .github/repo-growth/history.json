@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "SMNETSTUDIO/StarLive",
-  "updatedAt": "2026-11-30T16:11:41.482Z",
+  "updatedAt": "2026-12-01T23:09:48.771Z",
   "backfilledAt": "",
   "totals": {
     "downloads": 0,
@@ -632,6 +632,12 @@
     },
     {
       "date": "2026-11-30",
+      "stars": 177,
+      "forks": 75,
+      "downloads": 0
+    },
+    {
+      "date": "2026-12-01",
       "stars": 177,
       "forks": 75,
       "downloads": 0
