@@ -1,96 +1,684 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StarLive 星播 — 可自部署的直播互动平台</title>
-<meta name="description" content="StarLive 星播：开源、可自部署的直播互动平台。MediaMTX / Mux 可切换，Socket.IO 实时弹幕礼物，内置星币经济系统与完整管理后台。">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="canonical" href="https://smnetstudio.github.io/StarLive/">
-<meta property="og:title" content="StarLive 星播 — 可自部署的直播互动平台">
-<meta property="og:description" content="开源自托管直播互动平台：推流、弹幕、礼物、红包、抽奖、星币经济、管理后台。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://smnetstudio.github.io/StarLive/">
-<meta name="theme-color" content="#0b0b12">
-<style>
-:root{--bg:#0b0b12;--card:#14141f;--line:#262638;--ink:#f3f3fa;--mute:#a0a0b8;--a:#7c3aed;--b:#ec4899}
-@media(prefers-color-scheme:light){:root{--bg:#faf9ff;--card:#fff;--line:#e5e3f3;--ink:#17172a;--mute:#5b5b78}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;margin-right:auto}
-.brand img{width:28px;height:28px;border-radius:8px}
-nav a.l{color:var(--mute);font-size:14px}nav a.l:hover{color:var(--ink)}
-.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--line)}
-.btn.p{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0}
-.hero{padding:88px 0 56px;text-align:center}
-.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.15;margin:0 0 18px;letter-spacing:-.03em}
-.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:640px;margin:0 auto 30px;color:var(--mute);font-size:18px}
-.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:14px;line-height:1.6;text-align:left}
-section{padding:56px 0}
-h2{font-size:30px;margin:0 0 8px;letter-spacing:-.02em}
-.sub{color:var(--mute);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:14.5px}
-.flow{font-family:ui-monospace,Menlo,monospace}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:640px){nav a.l{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f7fa" id="themeColor" />
+  <title>StarLive 星播 — 可自部署的直播互动平台</title>
+  <meta
+    name="description"
+    content="StarLive 星播是可自部署的开源直播互动平台：支持 MediaMTX 自托管与 Mux 云端一键切换，Socket.IO 实时弹幕/礼物/红包/抽奖，内置星币虚拟经济、多支付网关、内容治理与完整管理后台。"
+  />
+  <meta property="og:title" content="StarLive 星播 — 可自部署的直播互动平台" />
+  <meta
+    property="og:description"
+    content="MediaMTX / Mux 可切换推流 · Socket.IO 实时弹幕礼物 · 星币经济与多网关支付 · 单端口一体化 Docker 部署。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smnetstudio.github.io/StarLive/" />
+  <meta property="og:image" content="https://smnetstudio.github.io/StarLive/og.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:site_name" content="StarLive" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="StarLive 星播 — 可自部署的直播互动平台" />
+  <meta
+    name="twitter:description"
+    content="开源自托管直播互动平台：MediaMTX / Mux、Socket.IO 实时弹幕礼物、星币经济系统与 Apache-2.0 可商用许可。"
+  />
+  <meta name="twitter:image" content="https://smnetstudio.github.io/StarLive/og.jpg" />
+  <link rel="canonical" href="https://smnetstudio.github.io/StarLive/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "StarLive",
+      "alternateName": "StarLive 星播",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Linux, Docker, Node.js",
+      "softwareVersion": "0.1.0",
+      "description": "Self-hosted live-streaming and interaction platform with switchable MediaMTX/Mux ingest, Socket.IO real-time danmaku/gifts/red packets/lottery, Redis storage, and StarCoin virtual economy.",
+      "url": "https://smnetstudio.github.io/StarLive/",
+      "codeRepository": "https://github.com/SMNETSTUDIO/StarLive",
+      "license": "https://github.com/SMNETSTUDIO/StarLive/blob/main/LICENSE"
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("sl_site_theme");
+        var theme =
+          savedTheme === "dark" || savedTheme === "light"
+            ? savedTheme
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("themeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#090d14" : "#f6f7fa");
+        var savedLang = localStorage.getItem("sl_site_lang");
+        var lang = savedLang === "en" ? "en" : "zh";
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-lang", "zh");
+      }
+    })();
+  </script>
 </head>
 <body>
-<nav><div class="wrap">
-<a class="brand" href="#top"><img src="./favicon.svg" alt="" width="28" height="28">StarLive 星播</a>
-<a class="l" href="#features">功能</a><a class="l" href="#arch">架构</a><a class="l" href="#start">快速开始</a>
-<a class="btn p" href="https://github.com/SMNETSTUDIO/StarLive">GitHub</a>
-</div></nav>
-<main id="top">
-<header class="hero"><div class="wrap">
-<h1>可自部署的<span class="grad">直播互动平台</span></h1>
-<p>推流自托管 MediaMTX 或云端 Mux 一键切换，Socket.IO 实时弹幕与礼物，内置星币虚拟货币经济与完整管理后台。</p>
-<div class="btns"><a class="btn p" href="#start">快速开始</a><a class="btn" href="https://github.com/SMNETSTUDIO/StarLive">查看源码</a></div>
-</div></header>
+  <header id="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" id="brandLink" aria-label="StarLive Home">
+        <img src="./favicon.svg" width="30" height="30" alt="" decoding="async" />
+        <span>StarLive</span>
+        <span class="brand-sub" data-i18n="brandSub">星播</span>
+      </a>
 
-<section id="features"><div class="wrap">
-<h2>功能</h2><p class="sub">开箱即用，前后端一体化单端口部署。</p>
-<div class="grid">
-<div class="card"><h3>📡 直播推流</h3><p>MediaMTX 自托管（RTMP 入 + HLS 出），或 Mux 云端 Provider，后台一键切换，存量房间沿用原 Provider。</p></div>
-<div class="card"><h3>💬 实时互动</h3><p>弹幕、礼物特效、红包（随机/均分）、抽奖、在线人数，全部经 Socket.IO 房间广播。</p></div>
-<div class="card"><h3>🪙 星币经济</h3><p>多支付网关充值（易支付/支付宝/微信/Stripe）、提现（手续费 + 资金冻结）、完整交易流水。</p></div>
-<div class="card"><h3>🛡️ 内容治理</h3><p>房管任命与禁言、敏感词即时生效、举报、操作与审计日志。</p></div>
-<div class="card"><h3>🧑‍🤝‍🧑 社交</h3><p>关注主播、公开用户主页、粉丝数与直播间列表。</p></div>
-<div class="card"><h3>⚙️ 管理后台</h3><p>14 天趋势概览、用户/房间/提现/订单管理（CSV 导出）、RBAC、系统设置即时生效。</p></div>
-<div class="card"><h3>🎞️ 录播 Worker</h3><p>独立 FFmpeg Worker 转码落盘，默认关闭，可开关。</p></div>
-<div class="card"><h3>🌗 现代界面</h3><p>深色/浅色主题、骨架屏、移动端自适应。</p></div>
-<div class="card"><h3>🔒 安全</h3><p>登录/注册/下单限流，私密房间 WebSocket 层密码校验，JWT 鉴权。</p></div>
-</div></div></section>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features" data-i18n="navFeatures">核心能力</a>
+        <a href="#architecture" data-i18n="navArch">架构与推流</a>
+        <a href="#economy" data-i18n="navEconomy">星币与配置</a>
+        <a href="#deploy" data-i18n="navDeploy">快速部署</a>
+        <a href="#docs" data-i18n="navDocs">文档</a>
+        <a href="#contact" data-i18n="navContact">社区与合作</a>
+      </nav>
 
-<section id="arch"><div class="wrap">
-<h2>架构</h2><p class="sub">NestJS + Socket.IO + Redis，React 前端，pnpm monorepo。</p>
-<pre class="flow">OBS ──RTMP──► MediaMTX ──► HLS ──► 前端 hls.js 播放
-                  └─► Worker(FFmpeg) ──► 录制落盘
+      <div class="nav-actions">
+        <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色/深色主题" title="切换主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a
+          class="btn btn-primary btn-sm"
+          id="navGithub"
+          href="https://github.com/SMNETSTUDIO/StarLive"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Repository"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span class="nav-gh-label">GitHub</span>
+        </a>
+        <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-OBS ──RTMPS─► Mux ──► HLS / 自动录制回放
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <a href="#features" data-i18n="navFeatures">核心能力</a>
+      <a href="#architecture" data-i18n="navArch">架构与推流</a>
+      <a href="#economy" data-i18n="navEconomy">星币与配置</a>
+      <a href="#deploy" data-i18n="navDeploy">快速部署</a>
+      <a href="#docs" data-i18n="navDocs">文档</a>
+      <a href="#contact" data-i18n="navContact">社区与合作</a>
+    </nav>
+  </div>
 
-浏览器 ──► 一体化服务 :3000（网页 + /api + /socket.io + /hls）──► Redis</pre>
-</div></section>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">Apache-2.0 · Open Source · Self-Hosted</p>
+          <h1 data-i18n="heroTitle">可自部署的直播互动平台</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            从 Serverless 轮询重构为独立 NestJS 后端与 Socket.IO 长连接。推流支持自托管 MediaMTX 或云端 Mux 后台一键切换，内置星币（StarCoin）经济系统、多网关支付、内容治理与一体化管理后台。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" id="heroDeployBtn" href="#deploy">
+              <span data-i18n="heroCtaDeploy">快速部署</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a
+              class="btn btn-secondary btn-lg"
+              id="heroGithubBtn"
+              href="https://github.com/SMNETSTUDIO/StarLive"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              <span data-i18n="heroCtaGithub">查看源码</span>
+            </a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/SMNETSTUDIO/StarLive/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" data-i18n="heroArchLink">架构文档</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://t.me/smnet_group/107110" target="_blank" rel="noopener noreferrer" data-i18n="heroTgLink">Telegram 群组</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://smnetstudio.github.io/" target="_blank" rel="noopener noreferrer">SMNET Studio</a>
+          </div>
+        </div>
 
-<section id="start"><div class="wrap">
-<h2>快速开始</h2><p class="sub">只需两个必填环境变量：<code>REDIS_URL</code> 与 <code>JWT_SECRET</code>，其余在后台设置。</p>
-<pre>git clone https://github.com/SMNETSTUDIO/StarLive.git && cd StarLive
-cp .env.example .env
-docker compose up -d</pre>
-<p class="sub" style="margin-top:16px">首次访问 <code>http://&lt;host&gt;:3000</code> 进入网页向导创建管理员。也可使用 GHCR 预构建镜像 <code>ghcr.io/smnetstudio/starlive:main</code>。</p>
-</div></section>
-</main>
-<footer><div class="wrap">
-<span>© 2027 <a href="https://smnetstudio.github.io/">SMNET Studio</a> · Apache-2.0</span>
-<span><a href="https://github.com/SMNETSTUDIO/StarLive">GitHub</a> · <a href="https://smnetstudio.github.io/WeChat-AI/">WeChat AI</a></span>
-</div></footer>
-</body></html>
+        <!-- Interactive Live Broadcast Room Simulator -->
+        <aside class="live-shell" id="liveSimulator" aria-label="Interactive StarLive room preview">
+          <div class="sim-tabs" role="tablist" aria-label="Live interaction scenarios">
+            <button class="sim-tab" id="simTabGift" type="button" role="tab" aria-selected="true" data-scenario="gift" data-i18n="simTabGift">弹幕与礼物</button>
+            <button class="sim-tab" id="simTabActivity" type="button" role="tab" aria-selected="false" data-scenario="activity" data-i18n="simTabActivity">红包与抽奖</button>
+            <button class="sim-tab" id="simTabModeration" type="button" role="tab" aria-selected="false" data-scenario="moderation" data-i18n="simTabModeration">治理与房管</button>
+          </div>
+
+          <div class="live-stage">
+            <div class="stage-top">
+              <div class="stage-left-chips">
+                <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+                <span class="stage-stream-tag" id="simStreamTag">HLS fMP4 · MediaMTX</span>
+              </div>
+              <span class="stage-viewers" title="Online viewers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span id="simViewers">1,284</span>
+              </span>
+            </div>
+
+            <div class="danmaku-stage" id="simDanmakuStage" aria-hidden="true"></div>
+
+            <div class="stage-toast" id="simStageToast" role="status" aria-live="polite">
+              <span class="stage-toast-badge" id="simToastBadge">GIFT</span>
+              <span id="simToastText"></span>
+            </div>
+
+            <div class="stage-bottom">
+              <div class="stage-room">
+                <div class="eq-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="stage-title-wrap">
+                  <div class="stage-room-title" id="simRoomTitle">星播演播厅 · 深夜电台</div>
+                  <div class="stage-room-sub" id="simRoomSub">room:1024 · RTMP → HLS</div>
+                </div>
+              </div>
+              <span class="stage-coins" id="simCoinsBadge">12,480 SC</span>
+            </div>
+          </div>
+
+          <div class="live-feed" id="simFeed" role="log" aria-live="polite"></div>
+
+          <div class="live-controls">
+            <div class="live-btn-group">
+              <button class="sim-action-btn" id="simSendDanmakuBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <span data-i18n="simBtnDanmaku">发弹幕</span>
+              </button>
+              <button class="sim-action-btn is-gift-btn" id="simSendGiftBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="4" rx="1" />
+                  <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+                </svg>
+                <span data-i18n="simBtnGift">送星光 +66 SC</span>
+              </button>
+              <button class="sim-action-btn" id="simReplayBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span data-i18n="simBtnReplay">重播</span>
+              </button>
+            </div>
+            <span class="sim-ws-tag" id="simWsTag">ws: room:1024</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pillars Strip -->
+    <section class="pillars" aria-label="Architecture highlights">
+      <div class="wrap pillars-grid">
+        <div class="pillar">
+          <div class="pillar-title" data-i18n="pillar1Title">双推流 Provider</div>
+          <div class="pillar-desc" data-i18n="pillar1Desc">自托管 MediaMTX 与云端 Mux 后台一键切换，存量房间互不影响</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title" data-i18n="pillar2Title">Socket.IO 实时长连接</div>
+          <div class="pillar-desc" data-i18n="pillar2Desc">全房低延迟广播弹幕、礼物、红包、抽奖、在线人数与禁言事件</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title" data-i18n="pillar3Title">星币经济闭环</div>
+          <div class="pillar-desc" data-i18n="pillar3Desc">多支付网关充值、手续费与资金冻结提现、幂等入账与完整流水</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title" data-i18n="pillar4Title">单端口一体化部署</div>
+          <div class="pillar-desc" data-i18n="pillar4Desc">3000 端口同源托管网页、/api、/socket.io 与 /hls，首访向导初始化</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="featKicker">Capabilities</p>
+          <h2 data-i18n="featTitle">直播推流、实时互动与平台治理，一站打通</h2>
+          <p data-i18n="featLead">告别无状态函数与 HTTP 轮询，采用独立 NestJS 服务与 pnpm monorepo，兼顾低延迟体验与可运维性。</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 8-6 4 6 4V8Z" />
+                <rect x="2" y="6" width="14" height="12" rx="2.5" />
+              </svg>
+            </div>
+            <h3 data-i18n="f1Title">自托管与云端双推流引擎</h3>
+            <p data-i18n="f1Desc">默认使用 MediaMTX（RTMP 推流 + HLS fMP4 / 可选 WebRTC）；后台可一键切换 Mux 云端 Provider（RTMPS + 自动录制 VOD），鉴权钩子兼容 SRS。</p>
+            <div class="feature-meta">MediaMTX · Mux REST · SRS Hook</div>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 9h8M8 13h5" />
+              </svg>
+            </div>
+            <h3 data-i18n="f2Title">全房实时互动玩法</h3>
+            <p data-i18n="f2Desc">Socket.IO 驱动弹幕（含独立弹幕弹窗页）、礼物全房特效、随机/均分红包、倒计时抽奖及登录/游客双轨在线心跳统计。</p>
+            <div class="feature-meta">Danmaku · Gifts · RedPacket · Lottery</div>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-5 2-5 4a2.5 2.5 0 0 0 5 0" />
+              </svg>
+            </div>
+            <h3 data-i18n="f3Title">星币经济与多支付网关</h3>
+            <p data-i18n="f3Desc">内建 PaymentProvider 抽象适配器，兼容易支付、支付宝、微信 APIv3、Stripe 与沙箱联调；支持提现手续费、资金冻结与全链路账务流水。</p>
+            <div class="feature-meta">EPay · Alipay · WeChat · Stripe</div>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 data-i18n="f4Title">内容治理与 WS 安全边界</h3>
+            <p data-i18n="f4Desc">房管任命与禁言实时反馈、敏感词即时生效、举报与审计日志；登录/注册/下单速率限制，私密房间密码在 WebSocket 握手层校验。</p>
+            <div class="feature-meta">Moderators · Filter · Rate Limit</div>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M7 8v6M17 8v6M11 9.5l4 2.5-4 2.5z" />
+              </svg>
+            </div>
+            <h3 data-i18n="f5Title">独立 FFmpeg 录播 Worker</h3>
+            <p data-i18n="f5Desc">录播与转码拆分为独立 Worker 容器，消费 Redis 任务队列，默认关闭按需开启；支持免登录、限时或永久分享回放链接。</p>
+            <div class="feature-meta">FFmpeg Worker · Profile Recording</div>
+          </article>
+
+          <article class="feature-item reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <h3 data-i18n="f6Title">管理后台与社交主页</h3>
+            <p data-i18n="f6Desc">提供 14 天趋势概览、用户/房间/提现/订单管理（支持 CSV 导出）、RBAC 权限与审计；内置关注主播与公开主页 /user/:id。</p>
+            <div class="feature-meta">Admin RBAC · CSV · Profiles</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Streaming -->
+    <section class="section section-alt" id="architecture">
+      <div class="wrap">
+        <div class="section-bar reveal">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="archKicker">Architecture &amp; Ingest</p>
+            <h2 data-i18n="archTitle">双模式推流，单端口一体化服务</h2>
+            <p data-i18n="archLead">通过 StreamProvider 抽象解耦媒体层与业务层，存量房间沿用原 Provider，新房间按后台开关即时切换。</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Streaming architecture switcher">
+            <button class="seg-btn" id="archSelfBtn" type="button" aria-pressed="true" data-i18n="archSelfBtn">自托管 · MediaMTX</button>
+            <button class="seg-btn" id="archCloudBtn" type="button" aria-pressed="false" data-i18n="archCloudBtn">云端 · Mux</button>
+          </div>
+        </div>
+
+        <div class="arch-panel reveal">
+          <div class="arch-flow" id="archDiagram" aria-live="polite"></div>
+          <p class="arch-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+            <span id="archNoteText"></span>
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th data-i18n="thComponent">组件</th>
+                <th data-i18n="thReq">要求</th>
+                <th data-i18n="thRole">职责与端口</th>
+                <th data-i18n="thStack">技术选型</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>apps/server</td>
+                <td><span class="req-tag is-required" data-i18n="reqRequired">必需</span></td>
+                <td data-i18n="srvRole">一体化对外服务（:3000）：静态托管前端 SPA、REST /api、Socket.IO 网关与 /hls 反向代理</td>
+                <td data-i18n="srvStack">Node 20 · NestJS 10 · Socket.IO 4 · jose JWT · bcrypt</td>
+              </tr>
+              <tr>
+                <td>Redis</td>
+                <td><span class="req-tag is-required" data-i18n="reqRequired">必需</span></td>
+                <td data-i18n="redisRole">核心持久化与并发协调（:6379）：用户/账本/房间/弹幕 ZSET、心跳计数、分布式锁与任务队列</td>
+                <td data-i18n="redisStack">ioredis · 自托管 redis:7-alpine（AOF）或 Upstash rediss://</td>
+              </tr>
+              <tr>
+                <td>MediaMTX / Mux</td>
+                <td><span class="req-tag is-required" data-i18n="reqRequired">必需</span></td>
+                <td data-i18n="mediaRole">媒体接入与分发（MediaMTX :1935 RTMP / :8889 WebRTC），或 Mux 零 SDK 直连 REST 云端流</td>
+                <td data-i18n="mediaStack">bluenviron/mediamtx · SRS 兼容鉴权钩子 · Mux API</td>
+              </tr>
+              <tr>
+                <td>apps/worker</td>
+                <td><span class="req-tag is-optional" data-i18n="reqOptional">可选</span></td>
+                <td data-i18n="wrkRole">独立录播与转码进程：消费 queue:recording / queue:transcode，落盘至 recordings-data 卷</td>
+                <td data-i18n="wrkStack">FFmpeg · Compose --profile recording 默认关闭</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Economy & Minimal Configuration -->
+    <section class="section" id="economy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="ecoKicker">Economy &amp; Operations</p>
+          <h2 data-i18n="ecoTitle">完整的星币经济与零重启后台配置</h2>
+          <p data-i18n="ecoLead">既为生产账务守住幂等与冻结边界，又把环境变量压缩到只剩两个必填项。</p>
+        </div>
+
+        <div class="economy-grid reveal">
+          <article class="panel-card">
+            <div class="panel-kicker" data-i18n="payKicker">StarCoin (SC) · PaymentProvider</div>
+            <h3 data-i18n="payTitle">多支付网关与账务安全</h3>
+            <p data-i18n="payDesc">统一抽象下单、回调验签、查单与退款接口，各网关密钥独立保存并掩码回显，支持单独启停与默认路由。</p>
+            <div class="chip-row" aria-label="Supported payment gateways">
+              <span class="mono-chip is-gold">epay</span>
+              <span class="mono-chip is-gold">alipay</span>
+              <span class="mono-chip is-gold">wechat</span>
+              <span class="mono-chip is-gold">stripe</span>
+              <span class="mono-chip">mock</span>
+            </div>
+            <ul class="detail-list">
+              <li data-i18n-html="payItem1"><strong>幂等入账与分布式锁：</strong>所有回调统一进入 <code>/api/payment/callback/:provider</code>，验签后配合 <code>lock:*</code> 防止重复入账。</li>
+              <li data-i18n-html="payItem2"><strong>提现冻结与手续费核算：</strong>发起提现时同步计提 <code>fee</code> 并冻结 <code>frozen_coins</code>，审核通过或驳回均有状态机闭环。</li>
+              <li data-i18n-html="payItem3"><strong>7 类完整流水追踪：</strong>涵盖 <code>recharge</code>、<code>gift_send</code> / <code>receive</code>、<code>redpacket</code>、<code>withdrawal</code> 与管理员调账。</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-kicker" data-i18n="cfgKicker">.env vs /admin/settings</div>
+            <h3 data-i18n="cfgTitle">只需两个必填环境变量</h3>
+            <p data-i18n="cfgDesc">除启动必需的基础设施外，业务配置全部保存在 Redis 中、在管理后台即时生效，并优先于同名环境变量兜底值。</p>
+            <div class="chip-row" aria-label="Required environment variables">
+              <span class="mono-chip">REDIS_URL</span>
+              <span class="mono-chip">JWT_SECRET</span>
+            </div>
+            <ul class="detail-list">
+              <li data-i18n-html="cfgItem1"><strong>首访向导初始化：</strong>无需手写超管环境变量，首次打开网页自动进入 <code>Setup</code> 向导创建超级管理员。</li>
+              <li data-i18n-html="cfgItem2"><strong>后台热更新业务项：</strong>站点对外地址、OAuth 第三方登录、支付网关密钥、经济参数、系统公告与 StreamProvider 开关均即时生效。</li>
+              <li data-i18n-html="cfgItem3"><strong>CI / IaC 兜底友好：</strong>同名环境变量（如 <code>EPAY_*</code>、<code>STRIPE_*</code>）仍作为后台未配置时的兜底读取，凭据不入库。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Deploy -->
+    <section class="section section-alt" id="deploy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="deployKicker">Quick Deploy</p>
+          <h2 data-i18n="deployTitle">几分钟内拉起你的直播平台</h2>
+          <p data-i18n="deployLead">提供一体化 Docker Compose、可选 FFmpeg 录播 Profile、GHCR 预构建镜像及本地 pnpm 热更新模式。</p>
+        </div>
+
+        <div class="deploy-shell reveal">
+          <div class="deploy-tabs" role="tablist" aria-label="Deployment methods">
+            <button class="deploy-tab" id="deployTabCompose" type="button" role="tab" aria-selected="true" data-deploy="compose" data-i18n="deployTabCompose">Docker Compose</button>
+            <button class="deploy-tab" id="deployTabRecording" type="button" role="tab" aria-selected="false" data-deploy="recording" data-i18n="deployTabRecording">FFmpeg 录播 Worker</button>
+            <button class="deploy-tab" id="deployTabGhcr" type="button" role="tab" aria-selected="false" data-deploy="ghcr" data-i18n="deployTabGhcr">GHCR 预构建镜像</button>
+            <button class="deploy-tab" id="deployTabLocal" type="button" role="tab" aria-selected="false" data-deploy="local" data-i18n="deployTabLocal">本地开发 pnpm</button>
+          </div>
+          <div class="deploy-body">
+            <p class="deploy-desc" id="deployDesc"></p>
+            <div class="code-card">
+              <div class="code-head">
+                <span id="deployFileLabel">Terminal · bash</span>
+                <button class="copy-btn" id="deployCopyBtn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span data-i18n="copyLabel">复制</span>
+                </button>
+              </div>
+              <pre><code id="deployCode"></code></pre>
+            </div>
+            <div class="deploy-callout" id="deployCallout"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Routes & Documentation -->
+    <section class="section" id="docs">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="docsKicker">Pages &amp; Documentation</p>
+          <h2 data-i18n="docsTitle">内置页面路由与仓库文档</h2>
+          <p data-i18n="docsLead">前端采用 React 18 + Vite + React Router 懒加载构建，全部架构、编排与配置说明随仓库同步维护。</p>
+        </div>
+
+        <div class="routes-strip reveal" aria-label="Built-in SPA routes">
+          <span class="route-pill"><code>/</code><span data-i18n="rtHome">首页与我的房间</span></span>
+          <span class="route-pill"><code>/live-list</code><span data-i18n="rtList">直播广场</span></span>
+          <span class="route-pill"><code>/room/:id</code><span data-i18n="rtRoom">直播间互动</span></span>
+          <span class="route-pill"><code>/room/:id/danmaku-popout</code><span data-i18n="rtPopout">独立弹幕窗</span></span>
+          <span class="route-pill"><code>/dashboard</code><span data-i18n="rtDash">主播工作台</span></span>
+          <span class="route-pill"><code>/recharge</code><span data-i18n="rtRecharge">星币充值</span></span>
+          <span class="route-pill"><code>/withdrawal</code><span data-i18n="rtWithdraw">收益提现</span></span>
+          <span class="route-pill"><code>/user/:id</code><span data-i18n="rtUser">公开主页</span></span>
+          <span class="route-pill"><code>/admin</code><span data-i18n="rtAdmin">管理后台</span></span>
+        </div>
+
+        <div class="docs-grid reveal">
+          <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">
+            <div class="doc-info">
+              <div class="doc-path">docs/architecture.md</div>
+              <div class="doc-title" data-i18n="doc1">系统架构基线、Redis Key 约定、WebSocket 协议与支付网关抽象</div>
+            </div>
+            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+          </a>
+
+          <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+            <div class="doc-info">
+              <div class="doc-path">README.md</div>
+              <div class="doc-title" data-i18n="doc2">双语项目概览、功能矩阵、快速启动与测试说明</div>
+            </div>
+            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+          </a>
+
+          <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/infra/docker-compose.yml" target="_blank" rel="noopener noreferrer">
+            <div class="doc-info">
+              <div class="doc-path">infra/docker-compose.yml</div>
+              <div class="doc-title" data-i18n="doc3">redis、mediamtx、server 与 recording profile 完整编排文件</div>
+            </div>
+            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+          </a>
+
+          <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/infra/mediamtx.yml" target="_blank" rel="noopener noreferrer">
+            <div class="doc-info">
+              <div class="doc-path">infra/mediamtx.yml</div>
+              <div class="doc-title" data-i18n="doc4">MediaMTX 推流、HLS 与鉴权钩子默认配置</div>
+            </div>
+            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+          </a>
+
+          <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/.env.example" target="_blank" rel="noopener noreferrer">
+            <div class="doc-info">
+              <div class="doc-path">.env.example</div>
+              <div class="doc-title" data-i18n="doc5">必填环境变量与全部可选兜底环境变量注释模板</div>
+            </div>
+            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+          </a>
+
+          <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/packages/shared/src/ws-events.ts" target="_blank" rel="noopener noreferrer">
+            <div class="doc-info">
+              <div class="doc-path">packages/shared/src/ws-events.ts</div>
+              <div class="doc-title" data-i18n="doc6">前后端共享 Socket.IO 事件名与载荷 TypeScript 契约</div>
+            </div>
+            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community & Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="contactKicker">Community &amp; Contact</p>
+          <h2 data-i18n="contactTitle">加入社区交流，或联系商务合作</h2>
+          <p data-i18n="contactLead">欢迎提交 Issue、分享自托管经验，或探讨定制部署、赞助与生态合作。</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-panel">
+            <h3 data-i18n="commTitle">开源社区与资源</h3>
+            <p data-i18n="commDesc">追踪仓库动态、拉取 GHCR 镜像，或在交流群里和其他开发者实时互动。</p>
+            <ul class="community-list">
+              <li>
+                <a href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="commRepo">GitHub 仓库</span>
+                  <span class="sub">SMNETSTUDIO/StarLive</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/SMNETSTUDIO/StarLive/pkgs/container/starlive" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="commGhcr">GHCR 容器镜像</span>
+                  <span class="sub">ghcr.io/smnetstudio/starlive</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://t.me/smnet_group/107110" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="commTg">Telegram 交流群</span>
+                  <span class="sub">t.me/smnet_group/107110</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="commLinuxdo">LINUX DO 社区</span>
+                  <span class="sub">linux.do</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-panel">
+            <h3 data-i18n="bizTitle">赞助、广告与商务合作</h3>
+            <p data-i18n="bizDesc">StarLive 采用 Apache-2.0 协议并允许商用。如需项目赞助、广告合作或商业生态交流，欢迎来信。</p>
+            <div class="email-box">
+              <div class="email-label" data-i18n="bizEmailLabel">Business &amp; Sponsorship Email</div>
+              <div class="email-value">smnetstudio@duck.com</div>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary btn-md" id="mailtoBtn" href="mailto:smnetstudio@duck.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span data-i18n="bizMailtoBtn">发送邮件</span>
+              </a>
+              <button class="copy-inline-btn" id="copyEmailBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copyEmailLabel" data-i18n="bizCopyBtn">复制邮箱</span>
+              </button>
+            </div>
+            <p class="contact-note" data-i18n="bizNote">同时欢迎浏览 SMNET Studio 旗下其他开源项目，如 WeChat-AI 微信角色扮演对话平台。</p>
+          </div>
+        </div>
+
+        <div class="compliance-band reveal">
+          <strong data-i18n="licenseTitle">开源许可与合规提示：</strong>
+          <span data-i18n="licenseBody">本项目基于 Apache License 2.0 开源，允许自由使用、修改、分发及用于商业产品，需保留原版权与许可声明。若面向公众提供直播与虚拟货币充值/提现服务，请自行确保遵守当地互联网视听、内容审核与支付结算合规要求，并切勿将密钥提交至代码仓库。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>StarLive 星播</strong>
+        <span data-i18n="footerSub">© 2027 SMNET Studio · 可自部署的直播互动平台 · Apache-2.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://smnetstudio.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="footerStudio">SMNET Studio 主页</a>
+        <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">WeChat-AI</a>
+        <a href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/SMNETSTUDIO/StarLive/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+        <a href="https://t.me/smnet_group/107110" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="mailto:smnetstudio@duck.com">smnetstudio@duck.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
