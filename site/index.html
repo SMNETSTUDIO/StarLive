@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f6f7fa" id="themeColor" />
+  <meta name="theme-color" content="#fbfbfd" id="themeColor" />
   <title>StarLive 星播 — 可自部署的直播互动平台</title>
   <meta
     name="description"
@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -64,7 +64,7 @@
               : "light";
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("themeColor");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#090d14" : "#f6f7fa");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fbfbfd");
         var savedLang = localStorage.getItem("sl_site_lang");
         var lang = savedLang === "en" ? "en" : "zh";
         document.documentElement.setAttribute("data-lang", lang);
@@ -77,10 +77,23 @@
   </script>
 </head>
 <body>
+  <!-- Unified SMNET Ecosystem Global Ribbon -->
+  <div class="eco-bar" aria-label="SMNET Studio ecosystem">
+    <div class="wrap eco-inner">
+      <nav class="eco-links" aria-label="Ecosystem sites">
+        <a href="https://smnetstudio.github.io/">SMNET Studio</a>
+        <a href="https://smnetstudio.github.io/WeChat-AI/">WeChat-AI</a>
+        <a href="https://smnetstudio.github.io/StarLive/" aria-current="page">StarLive</a>
+      </nav>
+      <span class="eco-meta" data-i18n="ecoTag">Apache-2.0 · Self-Hosted</span>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Navigation -->
   <header id="site-header">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" id="brandLink" aria-label="StarLive Home">
-        <img src="./favicon.svg" width="30" height="30" alt="" decoding="async" />
+        <img src="./favicon.svg" width="26" height="26" alt="" decoding="async" />
         <span>StarLive</span>
         <span class="brand-sub" data-i18n="brandSub">星播</span>
       </a>
@@ -97,16 +110,16 @@
       <div class="nav-actions">
         <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色/深色主题" title="切换主题">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
         <a
-          class="btn btn-primary btn-sm"
+          class="btn btn-primary btn-xs"
           id="navGithub"
           href="https://github.com/SMNETSTUDIO/StarLive"
           target="_blank"
@@ -119,7 +132,7 @@
           <span class="nav-gh-label">GitHub</span>
         </a>
         <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -135,6 +148,9 @@
       <a href="#deploy" data-i18n="navDeploy">快速部署</a>
       <a href="#docs" data-i18n="navDocs">文档</a>
       <a href="#contact" data-i18n="navContact">社区与合作</a>
+      <div class="drawer-divider" aria-hidden="true"></div>
+      <a href="https://smnetstudio.github.io/" target="_blank" rel="noopener noreferrer">SMNET Studio ↗</a>
+      <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">WeChat-AI ↗</a>
     </nav>
   </div>
 
@@ -143,15 +159,18 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">Apache-2.0 · Open Source · Self-Hosted</p>
-          <h1 data-i18n="heroTitle">可自部署的直播互动平台</h1>
+          <p class="eyebrow" data-i18n="heroEyebrow">StarLive 星播 · Apache-2.0 · Open Source</p>
+          <h1>
+            <span data-i18n="heroTitleMain">可自部署的直播互动平台。</span>
+            <span class="tone-muted" data-i18n="heroTitleSub">双擎推流，实时同频。</span>
+          </h1>
           <p class="hero-lead" data-i18n="heroLead">
             从 Serverless 轮询重构为独立 NestJS 后端与 Socket.IO 长连接。推流支持自托管 MediaMTX 或云端 Mux 后台一键切换，内置星币（StarCoin）经济系统、多网关支付、内容治理与一体化管理后台。
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" id="heroDeployBtn" href="#deploy">
               <span data-i18n="heroCtaDeploy">快速部署</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
@@ -169,20 +188,32 @@
             </a>
           </div>
           <div class="hero-links">
-            <a href="https://github.com/SMNETSTUDIO/StarLive/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" data-i18n="heroArchLink">架构文档</a>
+            <a href="https://github.com/SMNETSTUDIO/StarLive/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="heroArchLink">架构文档</span> ›
+            </a>
             <span class="sep" aria-hidden="true">·</span>
-            <a href="https://t.me/smnet_group/107110" target="_blank" rel="noopener noreferrer" data-i18n="heroTgLink">Telegram 群组</a>
+            <a href="https://t.me/smnet_group/107110" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="heroTgLink">Telegram 群组</span> ›
+            </a>
             <span class="sep" aria-hidden="true">·</span>
-            <a href="https://smnetstudio.github.io/" target="_blank" rel="noopener noreferrer">SMNET Studio</a>
+            <a href="https://smnetstudio.github.io/" target="_blank" rel="noopener noreferrer">SMNET Studio ›</a>
           </div>
         </div>
 
-        <!-- Interactive Live Broadcast Room Simulator -->
+        <!-- Apple Studio Display / Cinema Broadcast Monitor -->
         <aside class="live-shell" id="liveSimulator" aria-label="Interactive StarLive room preview">
-          <div class="sim-tabs" role="tablist" aria-label="Live interaction scenarios">
-            <button class="sim-tab" id="simTabGift" type="button" role="tab" aria-selected="true" data-scenario="gift" data-i18n="simTabGift">弹幕与礼物</button>
-            <button class="sim-tab" id="simTabActivity" type="button" role="tab" aria-selected="false" data-scenario="activity" data-i18n="simTabActivity">红包与抽奖</button>
-            <button class="sim-tab" id="simTabModeration" type="button" role="tab" aria-selected="false" data-scenario="moderation" data-i18n="simTabModeration">治理与房管</button>
+          <div class="win-chrome" aria-hidden="true">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <div class="win-title">StarLive · Broadcast Monitor</div>
+            <div class="win-spacer"></div>
+          </div>
+
+          <div class="sim-tabs-wrap">
+            <div class="sim-tabs" role="tablist" aria-label="Live interaction scenarios">
+              <button class="sim-tab" id="simTabGift" type="button" role="tab" aria-selected="true" data-scenario="gift" data-i18n="simTabGift">弹幕与礼物</button>
+              <button class="sim-tab" id="simTabActivity" type="button" role="tab" aria-selected="false" data-scenario="activity" data-i18n="simTabActivity">红包与抽奖</button>
+              <button class="sim-tab" id="simTabModeration" type="button" role="tab" aria-selected="false" data-scenario="moderation" data-i18n="simTabModeration">治理与房管</button>
+            </div>
           </div>
 
           <div class="live-stage">
@@ -228,20 +259,20 @@
           <div class="live-controls">
             <div class="live-btn-group">
               <button class="sim-action-btn" id="simSendDanmakuBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
                 <span data-i18n="simBtnDanmaku">发弹幕</span>
               </button>
               <button class="sim-action-btn is-gift-btn" id="simSendGiftBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="8" width="18" height="4" rx="1" />
                   <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
                 </svg>
                 <span data-i18n="simBtnGift">送星光 +66 SC</span>
               </button>
               <button class="sim-action-btn" id="simReplayBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                   <path d="M3 3v5h5" />
                 </svg>
@@ -254,7 +285,7 @@
       </div>
     </section>
 
-    <!-- Pillars Strip -->
+    <!-- Apple Spec Callout Strip -->
     <section class="pillars" aria-label="Architecture highlights">
       <div class="wrap pillars-grid">
         <div class="pillar">
@@ -281,14 +312,17 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="featKicker">Capabilities</p>
-          <h2 data-i18n="featTitle">直播推流、实时互动与平台治理，一站打通</h2>
+          <h2>
+            <span data-i18n="featTitleMain">直播推流、互动与治理。</span>
+            <span class="tone-muted" data-i18n="featTitleSub">一站打通。</span>
+          </h2>
           <p data-i18n="featLead">告别无状态函数与 HTTP 轮询，采用独立 NestJS 服务与 pnpm monorepo，兼顾低延迟体验与可运维性。</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-item reveal">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m22 8-6 4 6 4V8Z" />
                 <rect x="2" y="6" width="14" height="12" rx="2.5" />
               </svg>
@@ -300,7 +334,7 @@
 
           <article class="feature-item reveal">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 <path d="M8 9h8M8 13h5" />
               </svg>
@@ -312,7 +346,7 @@
 
           <article class="feature-item reveal">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-5 2-5 4a2.5 2.5 0 0 0 5 0" />
               </svg>
@@ -324,7 +358,7 @@
 
           <article class="feature-item reveal">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3 4 7v6c0 5 3.5 8 8 8s8-3 8-8V7l-8-4Z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
@@ -336,7 +370,7 @@
 
           <article class="feature-item reveal">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="14" rx="2" />
                 <path d="M7 8v6M17 8v6M11 9.5l4 2.5-4 2.5z" />
               </svg>
@@ -348,7 +382,7 @@
 
           <article class="feature-item reveal">
             <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="7" height="7" rx="1.5" />
                 <rect x="14" y="3" width="7" height="7" rx="1.5" />
                 <rect x="3" y="14" width="7" height="7" rx="1.5" />
@@ -369,7 +403,10 @@
         <div class="section-bar reveal">
           <div class="section-head">
             <p class="section-kicker" data-i18n="archKicker">Architecture &amp; Ingest</p>
-            <h2 data-i18n="archTitle">双模式推流，单端口一体化服务</h2>
+            <h2>
+              <span data-i18n="archTitleMain">双模式推流。</span>
+              <span class="tone-muted" data-i18n="archTitleSub">单端口一体化服务。</span>
+            </h2>
             <p data-i18n="archLead">通过 StreamProvider 抽象解耦媒体层与业务层，存量房间沿用原 Provider，新房间按后台开关即时切换。</p>
           </div>
           <div class="segmented" role="group" aria-label="Streaming architecture switcher">
@@ -381,7 +418,7 @@
         <div class="arch-panel reveal">
           <div class="arch-flow" id="archDiagram" aria-live="polite"></div>
           <p class="arch-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 16v-4M12 8h.01" />
             </svg>
@@ -435,12 +472,15 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="ecoKicker">Economy &amp; Operations</p>
-          <h2 data-i18n="ecoTitle">完整的星币经济与零重启后台配置</h2>
+          <h2>
+            <span data-i18n="ecoTitleMain">完整的星币经济。</span>
+            <span class="tone-muted" data-i18n="ecoTitleSub">零重启后台配置。</span>
+          </h2>
           <p data-i18n="ecoLead">既为生产账务守住幂等与冻结边界，又把环境变量压缩到只剩两个必填项。</p>
         </div>
 
-        <div class="economy-grid reveal">
-          <article class="panel-card">
+        <div class="economy-grid">
+          <article class="panel-card reveal">
             <div class="panel-kicker" data-i18n="payKicker">StarCoin (SC) · PaymentProvider</div>
             <h3 data-i18n="payTitle">多支付网关与账务安全</h3>
             <p data-i18n="payDesc">统一抽象下单、回调验签、查单与退款接口，各网关密钥独立保存并掩码回显，支持单独启停与默认路由。</p>
@@ -458,7 +498,7 @@
             </ul>
           </article>
 
-          <article class="panel-card">
+          <article class="panel-card reveal">
             <div class="panel-kicker" data-i18n="cfgKicker">.env vs /admin/settings</div>
             <h3 data-i18n="cfgTitle">只需两个必填环境变量</h3>
             <p data-i18n="cfgDesc">除启动必需的基础设施外，业务配置全部保存在 Redis 中、在管理后台即时生效，并优先于同名环境变量兜底值。</p>
@@ -481,7 +521,10 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="deployKicker">Quick Deploy</p>
-          <h2 data-i18n="deployTitle">几分钟内拉起你的直播平台</h2>
+          <h2>
+            <span data-i18n="deployTitleMain">几分钟内拉起直播平台。</span>
+            <span class="tone-muted" data-i18n="deployTitleSub">开箱即播。</span>
+          </h2>
           <p data-i18n="deployLead">提供一体化 Docker Compose、可选 FFmpeg 录播 Profile、GHCR 预构建镜像及本地 pnpm 热更新模式。</p>
         </div>
 
@@ -496,9 +539,12 @@
             <p class="deploy-desc" id="deployDesc"></p>
             <div class="code-card">
               <div class="code-head">
-                <span id="deployFileLabel">Terminal · bash</span>
+                <div class="code-head-left">
+                  <div class="win-dots is-dark-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span id="deployFileLabel">Terminal · bash</span>
+                </div>
                 <button class="copy-btn" id="deployCopyBtn" type="button">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" />
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                   </svg>
@@ -518,7 +564,10 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="docsKicker">Pages &amp; Documentation</p>
-          <h2 data-i18n="docsTitle">内置页面路由与仓库文档</h2>
+          <h2>
+            <span data-i18n="docsTitleMain">内置路由与仓库文档。</span>
+            <span class="tone-muted" data-i18n="docsTitleSub">清晰可查。</span>
+          </h2>
           <p data-i18n="docsLead">前端采用 React 18 + Vite + React Router 懒加载构建，全部架构、编排与配置说明随仓库同步维护。</p>
         </div>
 
@@ -540,7 +589,7 @@
               <div class="doc-path">docs/architecture.md</div>
               <div class="doc-title" data-i18n="doc1">系统架构基线、Redis Key 约定、WebSocket 协议与支付网关抽象</div>
             </div>
-            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+            <span class="doc-arrow" aria-hidden="true">›</span>
           </a>
 
           <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/README.md" target="_blank" rel="noopener noreferrer">
@@ -548,7 +597,7 @@
               <div class="doc-path">README.md</div>
               <div class="doc-title" data-i18n="doc2">双语项目概览、功能矩阵、快速启动与测试说明</div>
             </div>
-            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+            <span class="doc-arrow" aria-hidden="true">›</span>
           </a>
 
           <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/infra/docker-compose.yml" target="_blank" rel="noopener noreferrer">
@@ -556,7 +605,7 @@
               <div class="doc-path">infra/docker-compose.yml</div>
               <div class="doc-title" data-i18n="doc3">redis、mediamtx、server 与 recording profile 完整编排文件</div>
             </div>
-            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+            <span class="doc-arrow" aria-hidden="true">›</span>
           </a>
 
           <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/infra/mediamtx.yml" target="_blank" rel="noopener noreferrer">
@@ -564,7 +613,7 @@
               <div class="doc-path">infra/mediamtx.yml</div>
               <div class="doc-title" data-i18n="doc4">MediaMTX 推流、HLS 与鉴权钩子默认配置</div>
             </div>
-            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+            <span class="doc-arrow" aria-hidden="true">›</span>
           </a>
 
           <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/.env.example" target="_blank" rel="noopener noreferrer">
@@ -572,7 +621,7 @@
               <div class="doc-path">.env.example</div>
               <div class="doc-title" data-i18n="doc5">必填环境变量与全部可选兜底环境变量注释模板</div>
             </div>
-            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+            <span class="doc-arrow" aria-hidden="true">›</span>
           </a>
 
           <a class="doc-row" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/packages/shared/src/ws-events.ts" target="_blank" rel="noopener noreferrer">
@@ -580,7 +629,7 @@
               <div class="doc-path">packages/shared/src/ws-events.ts</div>
               <div class="doc-title" data-i18n="doc6">前后端共享 Socket.IO 事件名与载荷 TypeScript 契约</div>
             </div>
-            <span class="doc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+            <span class="doc-arrow" aria-hidden="true">›</span>
           </a>
         </div>
       </div>
@@ -591,43 +640,46 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="contactKicker">Community &amp; Contact</p>
-          <h2 data-i18n="contactTitle">加入社区交流，或联系商务合作</h2>
+          <h2>
+            <span data-i18n="contactTitleMain">加入社区交流。</span>
+            <span class="tone-muted" data-i18n="contactTitleSub">或联系商务合作。</span>
+          </h2>
           <p data-i18n="contactLead">欢迎提交 Issue、分享自托管经验，或探讨定制部署、赞助与生态合作。</p>
         </div>
 
-        <div class="contact-grid reveal">
-          <div class="contact-panel">
+        <div class="contact-grid">
+          <div class="contact-panel reveal">
             <h3 data-i18n="commTitle">开源社区与资源</h3>
             <p data-i18n="commDesc">追踪仓库动态、拉取 GHCR 镜像，或在交流群里和其他开发者实时互动。</p>
             <ul class="community-list">
               <li>
                 <a href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="commRepo">GitHub 仓库</span>
-                  <span class="sub">SMNETSTUDIO/StarLive</span>
+                  <span class="social-end"><span class="sub">SMNETSTUDIO/StarLive</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://github.com/SMNETSTUDIO/StarLive/pkgs/container/starlive" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="commGhcr">GHCR 容器镜像</span>
-                  <span class="sub">ghcr.io/smnetstudio/starlive</span>
+                  <span class="social-end"><span class="sub">ghcr.io/smnetstudio/starlive</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://t.me/smnet_group/107110" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="commTg">Telegram 交流群</span>
-                  <span class="sub">t.me/smnet_group/107110</span>
+                  <span class="social-end"><span class="sub">t.me/smnet_group/107110</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="commLinuxdo">LINUX DO 社区</span>
-                  <span class="sub">linux.do</span>
+                  <span class="social-end"><span class="sub">linux.do</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
             </ul>
           </div>
 
-          <div class="contact-panel">
+          <div class="contact-panel reveal">
             <h3 data-i18n="bizTitle">赞助、广告与商务合作</h3>
             <p data-i18n="bizDesc">StarLive 采用 Apache-2.0 协议并允许商用。如需项目赞助、广告合作或商业生态交流，欢迎来信。</p>
             <div class="email-box">
@@ -635,17 +687,20 @@
               <div class="email-value">smnetstudio@duck.com</div>
             </div>
             <div class="contact-actions">
-              <a class="btn btn-primary btn-md" id="mailtoBtn" href="mailto:smnetstudio@duck.com">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a class="btn btn-primary" id="mailtoBtn" href="mailto:smnetstudio@duck.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
                 <span data-i18n="bizMailtoBtn">发送邮件</span>
               </a>
               <button class="copy-inline-btn" id="copyEmailBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 5 5L20 7" />
                 </svg>
                 <span id="copyEmailLabel" data-i18n="bizCopyBtn">复制邮箱</span>
               </button>
@@ -665,7 +720,7 @@
   <footer>
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <strong>StarLive 星播</strong>
+        <strong data-i18n="footerBrandName">StarLive 星播</strong>
         <span data-i18n="footerSub">© 2027 SMNET Studio · 可自部署的直播互动平台 · Apache-2.0</span>
       </div>
       <div class="footer-links">

@@ -6,6 +6,7 @@
   const I18N = {
     zh: {
       pageTitle: "StarLive 星播 — 可自部署的直播互动平台",
+      ecoTag: "Apache-2.0 · 自托管",
       brandSub: "星播",
       navFeatures: "核心能力",
       navArch: "架构与推流",
@@ -13,8 +14,9 @@
       navDeploy: "快速部署",
       navDocs: "文档",
       navContact: "社区与合作",
-      heroEyebrow: "Apache-2.0 · 开源 · 自托管",
-      heroTitle: "可自部署的直播互动平台",
+      heroEyebrow: "StarLive 星播 · Apache-2.0 · Open Source",
+      heroTitleMain: "可自部署的直播互动平台。",
+      heroTitleSub: "双擎推流，实时同频。",
       heroLead:
         "从 Serverless 轮询重构为独立 NestJS 后端与 Socket.IO 长连接。推流支持自托管 MediaMTX 或云端 Mux 后台一键切换，内置星币（StarCoin）经济系统、多网关支付、内容治理与一体化管理后台。",
       heroCtaDeploy: "快速部署",
@@ -35,8 +37,9 @@
       pillar3Desc: "多支付网关充值、手续费与资金冻结提现、幂等入账与完整流水",
       pillar4Title: "单端口一体化部署",
       pillar4Desc: "3000 端口同源托管网页、/api、/socket.io 与 /hls，首访向导初始化",
-      featKicker: "核心能力",
-      featTitle: "直播推流、实时互动与平台治理，一站打通",
+      featKicker: "Capabilities",
+      featTitleMain: "直播推流、互动与治理。",
+      featTitleSub: "一站打通。",
       featLead: "告别无状态函数与 HTTP 轮询，采用独立 NestJS 服务与 pnpm monorepo，兼顾低延迟体验与可运维性。",
       f1Title: "自托管与云端双推流引擎",
       f1Desc:
@@ -56,8 +59,9 @@
       f6Title: "管理后台与社交主页",
       f6Desc:
         "提供 14 天趋势概览、用户/房间/提现/订单管理（支持 CSV 导出）、RBAC 权限与审计；内置关注主播与公开主页 /user/:id。",
-      archKicker: "架构与推流",
-      archTitle: "双模式推流，单端口一体化服务",
+      archKicker: "Architecture & Ingest",
+      archTitleMain: "双模式推流。",
+      archTitleSub: "单端口一体化服务。",
       archLead: "通过 StreamProvider 抽象解耦媒体层与业务层，存量房间沿用原 Provider，新房间按后台开关即时切换。",
       archSelfBtn: "自托管 · MediaMTX",
       archCloudBtn: "云端 · Mux",
@@ -79,8 +83,9 @@
       mediaStack: "bluenviron/mediamtx · SRS 兼容鉴权钩子 · Mux API",
       wrkRole: "独立录播与转码进程：消费 queue:recording / queue:transcode，落盘至 recordings-data 卷",
       wrkStack: "FFmpeg · Compose --profile recording 默认关闭",
-      ecoKicker: "星币与配置",
-      ecoTitle: "完整的星币经济与零重启后台配置",
+      ecoKicker: "Economy & Operations",
+      ecoTitleMain: "完整的星币经济。",
+      ecoTitleSub: "零重启后台配置。",
       ecoLead: "既为生产账务守住幂等与冻结边界，又把环境变量压缩到只剩两个必填项。",
       payKicker: "StarCoin (SC) · PaymentProvider",
       payTitle: "多支付网关与账务安全",
@@ -100,8 +105,9 @@
         "<strong>后台热更新业务项：</strong>站点对外地址、OAuth 第三方登录、支付网关密钥、经济参数、系统公告与 StreamProvider 开关均即时生效。",
       cfgItem3:
         "<strong>CI / IaC 兜底友好：</strong>同名环境变量（如 <code>EPAY_*</code>、<code>STRIPE_*</code>）仍作为后台未配置时的兜底读取，凭据不入库。",
-      deployKicker: "快速部署",
-      deployTitle: "几分钟内拉起你的直播平台",
+      deployKicker: "Quick Deploy",
+      deployTitleMain: "几分钟内拉起直播平台。",
+      deployTitleSub: "开箱即播。",
       deployLead: "提供一体化 Docker Compose、可选 FFmpeg 录播 Profile、GHCR 预构建镜像及本地 pnpm 热更新模式。",
       deployTabCompose: "Docker Compose",
       deployTabRecording: "FFmpeg 录播 Worker",
@@ -117,8 +123,9 @@
         '单容器模式适合已自备 Redis（或 Upstash <code>rediss://</code>）与推流节点（或 Mux 云端模式）的场景。',
       deployCalloutLocal:
         '开发模式中前端 <code>:5173</code> 会自动代理 <code>/api</code> 至后端 <code>:3000</code>，运行 <code>pnpm build &amp;&amp; pnpm test</code> 可完成类型检查与单元测试。',
-      docsKicker: "页面与文档",
-      docsTitle: "内置页面路由与仓库文档",
+      docsKicker: "Pages & Documentation",
+      docsTitleMain: "内置路由与仓库文档。",
+      docsTitleSub: "清晰可查。",
       docsLead: "前端采用 React 18 + Vite + React Router 懒加载构建，全部架构、编排与配置说明随仓库同步维护。",
       rtHome: "首页与我的房间",
       rtList: "直播广场",
@@ -135,8 +142,9 @@
       doc4: "MediaMTX 推流、HLS 与鉴权钩子默认配置",
       doc5: "必填环境变量与全部可选兜底环境变量注释模板",
       doc6: "前后端共享 Socket.IO 事件名与载荷 TypeScript 契约",
-      contactKicker: "社区与合作",
-      contactTitle: "加入社区交流，或联系商务合作",
+      contactKicker: "Community & Contact",
+      contactTitleMain: "加入社区交流。",
+      contactTitleSub: "或联系商务合作。",
       contactLead: "欢迎提交 Issue、分享自托管经验，或探讨定制部署、赞助与生态合作。",
       commTitle: "开源社区与资源",
       commDesc: "追踪仓库动态、拉取 GHCR 镜像，或在交流群里和其他开发者实时互动。",
@@ -154,11 +162,13 @@
       licenseTitle: "开源许可与合规提示：",
       licenseBody:
         "本项目基于 Apache License 2.0 开源，允许自由使用、修改、分发及用于商业产品，需保留原版权与许可声明。若面向公众提供直播与虚拟货币充值/提现服务，请自行确保遵守当地互联网视听、内容审核与支付结算合规要求，并切勿将密钥提交至代码仓库。",
+      footerBrandName: "StarLive 星播",
       footerSub: "© 2027 SMNET Studio · 可自部署的直播互动平台 · Apache-2.0",
       footerStudio: "SMNET Studio 主页",
     },
     en: {
       pageTitle: "StarLive — Self-Hosted Live-Streaming & Interaction Platform",
+      ecoTag: "Apache-2.0 · Self-Hosted",
       brandSub: "Live",
       navFeatures: "Features",
       navArch: "Architecture",
@@ -166,8 +176,9 @@
       navDeploy: "Deploy",
       navDocs: "Docs",
       navContact: "Community",
-      heroEyebrow: "Apache-2.0 · Open Source · Self-Hosted",
-      heroTitle: "Self-Hosted Live-Streaming Platform",
+      heroEyebrow: "StarLive · Apache-2.0 · Open Source",
+      heroTitleMain: "Self-hosted live streaming.",
+      heroTitleSub: "Dual ingest. Real-time engagement.",
       heroLead:
         "Rebuilt from serverless polling into a standalone NestJS backend with persistent Socket.IO connections. Switch effortlessly between self-hosted MediaMTX and cloud Mux ingest, complete with a StarCoin economy, multi-gateway payments, moderation, and an admin console.",
       heroCtaDeploy: "Quick Deploy",
@@ -189,7 +200,8 @@
       pillar4Title: "Single-Port Deploy",
       pillar4Desc: "Port 3000 serves web, /api, /socket.io, and /hls same-origin with a setup wizard",
       featKicker: "Capabilities",
-      featTitle: "Streaming, real-time engagement, and governance in one stack",
+      featTitleMain: "Streaming, chat & governance.",
+      featTitleSub: "In one cohesive stack.",
       featLead: "Ditch stateless functions and HTTP polling for a dedicated NestJS service inside a clean pnpm monorepo.",
       f1Title: "Self-Hosted & Cloud Ingest",
       f1Desc:
@@ -210,7 +222,8 @@
       f6Desc:
         "14-day overview trends, user/room/withdrawal/order tables with CSV export, RBAC, and audit views — plus followable streamers and public /user/:id profiles.",
       archKicker: "Architecture & Ingest",
-      archTitle: "Two ingest backends, one unified control plane",
+      archTitleMain: "Two ingest backends.",
+      archTitleSub: "One unified control plane.",
       archLead: "The StreamProvider abstraction decouples media transport from business logic so existing rooms keep their provider when switching.",
       archSelfBtn: "Self-Hosted · MediaMTX",
       archCloudBtn: "Cloud · Mux",
@@ -233,7 +246,8 @@
       wrkRole: "Standalone recording/transcode worker consuming queue:recording / queue:transcode",
       wrkStack: "FFmpeg · Compose --profile recording (off by default)",
       ecoKicker: "Economy & Operations",
-      ecoTitle: "Production-ready StarCoin economy & zero-restart config",
+      ecoTitleMain: "Built-in StarCoin economy.",
+      ecoTitleSub: "Zero-restart config.",
       ecoLead: "Strict idempotency and fund-freezing boundaries paired with a minimal two-variable bootstrap .env.",
       payKicker: "StarCoin (SC) · PaymentProvider",
       payTitle: "Multi-gateway payments & ledger safety",
@@ -254,7 +268,8 @@
       cfgItem3:
         "<strong>CI / IaC friendly fallbacks:</strong> Matching env vars (e.g. <code>EPAY_*</code>, <code>STRIPE_*</code>) remain supported as defaults when unset in admin.",
       deployKicker: "Quick Deploy",
-      deployTitle: "Launch your streaming stack in minutes",
+      deployTitleMain: "Launch in minutes.",
+      deployTitleSub: "Go live right away.",
       deployLead: "Ships with Docker Compose, an optional FFmpeg recording profile, prebuilt GHCR images, and local pnpm HMR.",
       deployTabCompose: "Docker Compose",
       deployTabRecording: "FFmpeg Worker",
@@ -271,7 +286,8 @@
       deployCalloutLocal:
         'Vite dev server (<code>:5173</code>) proxies <code>/api</code> to NestJS (<code>:3000</code>). Run <code>pnpm build &amp;&amp; pnpm test</code> for type checks and Vitest suites.',
       docsKicker: "Pages & Documentation",
-      docsTitle: "Built-in SPA routes & repo references",
+      docsTitleMain: "SPA routes & repo docs.",
+      docsTitleSub: "Always in sync.",
       docsLead: "Built with lazy-loaded React 18 + Vite + React Router; architecture and compose configs are maintained alongside code.",
       rtHome: "Home & My Room",
       rtList: "Live Square",
@@ -289,7 +305,8 @@
       doc5: "Required environment variables and optional fallback comments",
       doc6: "Shared Socket.IO event names and TypeScript payload contracts",
       contactKicker: "Community & Contact",
-      contactTitle: "Join the community or get in touch",
+      contactTitleMain: "Join the community.",
+      contactTitleSub: "Or get in touch.",
       contactLead: "Open issues, share self-hosting tips, or reach out for sponsorships, advertising, and ecosystem partnerships.",
       commTitle: "Community & Resources",
       commDesc: "Follow updates, pull GHCR images, or chat with other StarLive operators.",
@@ -307,6 +324,7 @@
       licenseTitle: "License & Compliance Notice:",
       licenseBody:
         "Licensed under Apache License 2.0 — free for personal and commercial use, modification, and distribution with attribution. When operating public streaming or virtual-currency top-ups/withdrawals, ensure compliance with local broadcasting, moderation, and payment regulations, and never commit secrets.",
+      footerBrandName: "StarLive",
       footerSub: "© 2027 SMNET Studio · Self-hosted live-streaming & interaction platform · Apache-2.0",
       footerStudio: "SMNET Studio Home",
     },
@@ -582,7 +600,7 @@ pnpm build && pnpm test`,
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     const meta = $("themeColor");
-    if (meta) meta.setAttribute("content", next === "dark" ? "#090d14" : "#f6f7fa");
+    if (meta) meta.setAttribute("content", next === "dark" ? "#000000" : "#fbfbfd");
     try {
       localStorage.setItem("sl_site_theme", next);
     } catch (_) {}
@@ -736,7 +754,7 @@ pnpm build && pnpm test`,
     $("archCloudBtn").setAttribute("aria-pressed", currentArch === "cloud" ? "true" : "false");
 
     const rows = ARCH_TOPOLOGIES[currentArch][currentLang];
-    const arrowSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+    const arrowSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
     $("archDiagram").innerHTML = rows
       .map((row) => {
@@ -794,6 +812,32 @@ pnpm build && pnpm test`,
     } catch (_) {
       return false;
     }
+  }
+
+  /* ---------- Scroll Chrome ---------- */
+
+  function initScrollChrome() {
+    const header = $("site-header");
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const onScroll = () => {
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
+      if (!sections.length) return;
+      const pivot = window.scrollY + 140;
+      let activeId = "";
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= pivot) activeId = sec.id;
+      });
+      navLinks.forEach((a) => {
+        a.classList.toggle("is-active", a.getAttribute("href") === `#${activeId}`);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------- Events ---------- */
@@ -891,8 +935,14 @@ pnpm build && pnpm test`,
       }, 2000);
     });
 
+    const siteHeader = $("site-header");
     const mobileBtn = $("mobileMenuBtn");
     const mobileDrawer = $("mobileDrawer");
+    const syncDrawerTop = () => {
+      if (!siteHeader || !mobileDrawer) return;
+      const bottom = Math.max(52, Math.round(siteHeader.getBoundingClientRect().bottom));
+      mobileDrawer.style.top = `${bottom}px`;
+    };
     const closeDrawer = () => {
       mobileDrawer.classList.remove("open");
       mobileDrawer.setAttribute("aria-hidden", "true");
@@ -901,14 +951,20 @@ pnpm build && pnpm test`,
 
     mobileBtn.addEventListener("click", () => {
       const opening = !mobileDrawer.classList.contains("open");
+      if (opening) syncDrawerTop();
       mobileDrawer.classList.toggle("open", opening);
       mobileDrawer.setAttribute("aria-hidden", opening ? "false" : "true");
       mobileBtn.setAttribute("aria-expanded", opening ? "true" : "false");
     });
 
+    window.addEventListener("scroll", () => {
+      if (mobileDrawer.classList.contains("open")) syncDrawerTop();
+    }, { passive: true });
+
     mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
     window.addEventListener("resize", () => {
       if (window.innerWidth > 1040) closeDrawer();
+      else if (mobileDrawer.classList.contains("open")) syncDrawerTop();
     });
   }
 
@@ -927,7 +983,7 @@ pnpm build && pnpm test`,
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
     nodes.forEach((n) => io.observe(n));
   }
@@ -937,5 +993,6 @@ pnpm build && pnpm test`,
   renderDeploy("compose");
   playScenario("gift", true);
   bindEvents();
+  initScrollChrome();
   initReveal();
 })();
