@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarLive 星播 — 可自部署的直播互动平台</title>
+<meta name="description" content="StarLive 星播：开源、可自部署的直播互动平台。MediaMTX / Mux 可切换，Socket.IO 实时弹幕礼物，内置星币经济系统与完整管理后台。">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="canonical" href="https://smnetstudio.github.io/StarLive/">
+<meta property="og:title" content="StarLive 星播 — 可自部署的直播互动平台">
+<meta property="og:description" content="开源自托管直播互动平台：推流、弹幕、礼物、红包、抽奖、星币经济、管理后台。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smnetstudio.github.io/StarLive/">
+<meta name="theme-color" content="#0b0b12">
+<style>
+:root{--bg:#0b0b12;--card:#14141f;--line:#262638;--ink:#f3f3fa;--mute:#a0a0b8;--a:#7c3aed;--b:#ec4899}
+@media(prefers-color-scheme:light){:root{--bg:#faf9ff;--card:#fff;--line:#e5e3f3;--ink:#17172a;--mute:#5b5b78}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;margin-right:auto}
+.brand img{width:28px;height:28px;border-radius:8px}
+nav a.l{color:var(--mute);font-size:14px}nav a.l:hover{color:var(--ink)}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--line)}
+.btn.p{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0}
+.hero{padding:88px 0 56px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.15;margin:0 0 18px;letter-spacing:-.03em}
+.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto 30px;color:var(--mute);font-size:18px}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:14px;line-height:1.6;text-align:left}
+section{padding:56px 0}
+h2{font-size:30px;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:14.5px}
+.flow{font-family:ui-monospace,Menlo,monospace}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:640px){nav a.l{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top"><img src="./favicon.svg" alt="" width="28" height="28">StarLive 星播</a>
+<a class="l" href="#features">功能</a><a class="l" href="#arch">架构</a><a class="l" href="#start">快速开始</a>
+<a class="btn p" href="https://github.com/SMNETSTUDIO/StarLive">GitHub</a>
+</div></nav>
+<main id="top">
+<header class="hero"><div class="wrap">
+<h1>可自部署的<span class="grad">直播互动平台</span></h1>
+<p>推流自托管 MediaMTX 或云端 Mux 一键切换，Socket.IO 实时弹幕与礼物，内置星币虚拟货币经济与完整管理后台。</p>
+<div class="btns"><a class="btn p" href="#start">快速开始</a><a class="btn" href="https://github.com/SMNETSTUDIO/StarLive">查看源码</a></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+<h2>功能</h2><p class="sub">开箱即用，前后端一体化单端口部署。</p>
+<div class="grid">
+<div class="card"><h3>📡 直播推流</h3><p>MediaMTX 自托管（RTMP 入 + HLS 出），或 Mux 云端 Provider，后台一键切换，存量房间沿用原 Provider。</p></div>
+<div class="card"><h3>💬 实时互动</h3><p>弹幕、礼物特效、红包（随机/均分）、抽奖、在线人数，全部经 Socket.IO 房间广播。</p></div>
+<div class="card"><h3>🪙 星币经济</h3><p>多支付网关充值（易支付/支付宝/微信/Stripe）、提现（手续费 + 资金冻结）、完整交易流水。</p></div>
+<div class="card"><h3>🛡️ 内容治理</h3><p>房管任命与禁言、敏感词即时生效、举报、操作与审计日志。</p></div>
+<div class="card"><h3>🧑‍🤝‍🧑 社交</h3><p>关注主播、公开用户主页、粉丝数与直播间列表。</p></div>
+<div class="card"><h3>⚙️ 管理后台</h3><p>14 天趋势概览、用户/房间/提现/订单管理（CSV 导出）、RBAC、系统设置即时生效。</p></div>
+<div class="card"><h3>🎞️ 录播 Worker</h3><p>独立 FFmpeg Worker 转码落盘，默认关闭，可开关。</p></div>
+<div class="card"><h3>🌗 现代界面</h3><p>深色/浅色主题、骨架屏、移动端自适应。</p></div>
+<div class="card"><h3>🔒 安全</h3><p>登录/注册/下单限流，私密房间 WebSocket 层密码校验，JWT 鉴权。</p></div>
+</div></div></section>
+
+<section id="arch"><div class="wrap">
+<h2>架构</h2><p class="sub">NestJS + Socket.IO + Redis，React 前端，pnpm monorepo。</p>
+<pre class="flow">OBS ──RTMP──► MediaMTX ──► HLS ──► 前端 hls.js 播放
+                  └─► Worker(FFmpeg) ──► 录制落盘
+
+OBS ──RTMPS─► Mux ──► HLS / 自动录制回放
+
+浏览器 ──► 一体化服务 :3000（网页 + /api + /socket.io + /hls）──► Redis</pre>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>快速开始</h2><p class="sub">只需两个必填环境变量：<code>REDIS_URL</code> 与 <code>JWT_SECRET</code>，其余在后台设置。</p>
+<pre>git clone https://github.com/SMNETSTUDIO/StarLive.git && cd StarLive
+cp .env.example .env
+docker compose up -d</pre>
+<p class="sub" style="margin-top:16px">首次访问 <code>http://&lt;host&gt;:3000</code> 进入网页向导创建管理员。也可使用 GHCR 预构建镜像 <code>ghcr.io/smnetstudio/starlive:main</code>。</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span>© 2027 <a href="https://smnetstudio.github.io/">SMNET Studio</a> · Apache-2.0</span>
+<span><a href="https://github.com/SMNETSTUDIO/StarLive">GitHub</a> · <a href="https://smnetstudio.github.io/WeChat-AI/">WeChat AI</a></span>
+</div></footer>
+</body></html>
